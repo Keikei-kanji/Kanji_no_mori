@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>-漢字の森-</title>
+
+
+
+<style>
+
+
+.login-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.login-box{
+    width:320px;
+    background:white;
+    border-radius:30px;
+    padding:30px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+.login-title{
+    font-size:20px;
+    font-weight:800;
+    color:#111;
+    margin-bottom:18px;
+}
+
+.login-box input{
+    width:95%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:20px;
+    font-size:16px;
+    text-align:center;
+    margin-bottom:15px;
+    outline:none;
+}
+
+.login-box button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#4da3ff;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.login-box button:hover{
+    background:#3b92ff;
+}
+
+body{
+    margin:0;
+    font-family:sans-serif;
+    background:#ffffff;
+    color:#222;
+}
+
+header{
+    position: relative;
+    padding: 50px 40px;
+    text-align: center;
+
+    /* グラデーションを上品化 */
+    background: linear-gradient(
+        135deg,
+        #eaf6ff 0%,
+        #cfeeff 40%,
+        #b8e3ff 100%
+    );
+
+    overflow: hidden;
+
+    /* 影を柔らかく */
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+
+        position: relative;
+    padding: 50px 40px;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #eaf6ff 0%,
+        #cfeeff 40%,
+        #b8e3ff 100%
+    );
+
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+header{
+    position: relative;
+    padding: 50px 40px;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #eaf6ff 0%,
+        #cfeeff 40%,
+        #b8e3ff 100%
+    );
+
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+header{
+    position: relative;
+    padding: 50px 40px;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #eaf6ff 0%,
+        #cfeeff 40%,
+        #b8e3ff 100%
+    );
+
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+/* 背景レイヤー */
+.oracle-bg{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+/* 共通 */
+.oracle{
+    position:absolute;
+    background-repeat:no-repeat;
+    background-size:contain;
+    opacity:0.08;
+    filter: grayscale(1);
+}
+
+/* 左上（小） */
+.oracle1{
+    width:120px;
+    height:120px;
+    top:20px;
+    left:30px;
+    background-image:url("https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ef%a0%a1&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e7%94%b2%e9%aa%a8%e6%96%87%e9%87%8d%e6%96%87%e4%ba%8c&size=36&style=regular&color=%23000000");
+}
+
+/* 左中央（中） */
+.oracle2{
+    width:180px;
+    height:180px;
+    top:120px;
+    left:180px;
+    background-image:url("https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%81%8f&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e7%94%b2%e9%aa%a8%e6%96%87%e9%87%8d%e6%96%87%e4%b8%89&size=36&style=regular&color=%23000000");
+}
+
+/* 右下（大） */
+.oracle3{
+    width:260px;
+    height:260px;
+    bottom:10px;
+    right:20px;
+    background-image:url("https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ef%8f%8d&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e7%94%b2%e9%aa%a8%e6%96%87%e9%87%8d%e6%96%87%e4%b8%80&size=36&style=regular&color=%23000000");
+}
+
+/* 真ん中より少し上（中〜やや大） */
+.oracle4{
+    width:180px;
+    height:180px;
+    top:67x;
+    left:63%;
+    transform: translateX(-50%);
+    background-image:url("https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%86%9d&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e7%94%b2%e9%aa%a8%e6%96%87%e9%87%8d%e6%96%87%e4%b8%89&size=36&style=regular&color=%23000000");
+}
+
+/* 微細な模様（紙っぽさ・奥行き） */
+header::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+        radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px);
+    background-size: 18px 18px;
+    opacity: 0.25;
+    pointer-events:none;
+}
+
+/* タイトル */
+header h1{
+    margin:0;
+    font-size:78px;
+    font-weight:900;
+    letter-spacing:4px;
+
+    color:#000000;
+
+    /* ほんの少し浮かせる */
+    text-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* サブタイトル */
+header p{
+    margin-top:10px;
+    color:#000000;
+    font-size:16px;
+    letter-spacing:1px;
+}
+
+header h1{
+    margin:0;
+    font-size:78px;
+    font-weight:900;
+    letter-spacing:4px;
+}
+
+header p{
+    margin-top:10px;
+    color:#555;
+}
+
+.container{
+    max-width:1300px;
+    margin:auto;
+    padding:30px;
+}
+
+.add-btn{
+    border:none;
+    background:#4da3ff;
+    color:white;
+    padding:14px 22px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.search-area{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:30px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.mode-buttons{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.mode-buttons button{
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    background:#d9ecff;
+    font-weight:bold;
+}
+
+.mode-buttons button.active{
+    background:#4da3ff;
+    color:white;
+}
+
+.search-box{
+    display:flex;
+    gap:10px;
+}
+
+.search-box input{
+    flex:1;
+    padding:15px;
+    border:1px solid #ccc;
+    border-radius:12px;
+    font-size:18px;
+}
+
+.search-box button{
+    border:none;
+    background:#4da3ff;
+    color:white;
+    padding:15px 25px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    margin-bottom:35px;
+    box-shadow:0 3px 15px rgba(0,0,0,0.08);
+    border:1px solid #e5e5e5;
+}
+
+.card-top{
+    background:#eaf6ff;
+    padding:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    position:relative;
+    overflow:hidden;
+}
+
+.no-decoration{
+    position:absolute;
+    right:-20px;
+    bottom:-18px;
+    background:rgba(90,170,255,0.55);
+    color:white;
+    padding:18px 32px;
+    border-radius:24px;
+    font-size:18px;
+    font-weight:bold;
+    transform:rotate(-7deg);
+    backdrop-filter:blur(3px);
+}
+
+.kanji-area{
+    display:flex;
+    gap:35px;
+    align-items:flex-start;
+    z-index:2;
+}
+
+.big-kanji{
+    font-size:92px;
+    font-weight:bold;
+    line-height:1;
+}
+
+.info-row{
+    display:flex;
+    gap:35px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+.info-item{
+    min-width:120px;
+}
+
+.code-label{
+    font-size:13px;
+    color:#666;
+    margin-bottom:4px;
+}
+
+.code-value{
+    font-weight:bold;
+}
+
+.edit-btn{
+    border:none;
+    background:#d1ebff;
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:24px;
+    color:#4da3ff;
+    font-weight:bold;
+    z-index:2;
+}
+
+.edit-btn:hover{
+    background:#b8e0ff;
+}
+
+.card-body{
+    padding:28px;
+}
+
+.main-grid{
+    display:grid;
+    grid-template-columns:1fr 3.1fr 2.8fr;
+    gap:35px;
+    margin-bottom:35px;
+}
+
+.label{
+    color:#777;
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.value{
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.section-title{
+    font-size:28px;
+    font-weight:bold;
+    margin-top:12px;
+    margin-bottom:12px;
+}
+
+.text-block{
+    line-height:1.9;
+    font-size:18px;
+}
+
+.variant-text{
+    font-size:32px;
+    line-height:1.8;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.sound-divider{
+    height:1px;
+    background:#e5e5e5;
+    margin:22px 0;
+}
+
+.sound-row{
+    display:flex;
+    gap:35px;
+    flex-wrap:nowrap;
+    align-items:flex-start;
+    overflow-x:auto;
+}
+
+.sound-row > div{
+    min-width:120px;
+}
+
+.image-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:20px;
+    margin-top:20px;
+}
+
+.image-box{
+    background:#fafafa;
+    border:1px solid #eee;
+    border-radius:16px;
+    padding:15px;
+    text-align:center;
+}
+
+.image-box img{
+    width:100%;
+    height:70px;
+    object-fit:contain;
+}
+
+.image-gallery{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:10px;
+}
+
+.source-box{
+    margin-top:40px;
+    padding-top:20px;
+    border-top:1px solid #eee;
+}
+
+.source-text{
+    color:#555;
+    line-height:1.8;
+}
+
+footer{
+    text-align:center;
+    color:#777;
+    padding:40px;
+}
+
+/* 編集画面 */
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modal-content{
+    background:white;
+    width:90%;
+    max-width:760px;
+    border-radius:24px;
+    padding:30px;
+    max-height:90vh;
+    overflow:auto;
+}
+
+.modal-title{
+    font-size:30px;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:6px;
+    color:#666;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+.form-group textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+}
+
+.save-btn{
+    border:none;
+    background:#4da3ff;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.cancel-btn{
+    border:none;
+    background:#ddd;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+@media(max-width:900px){
+
+    .main-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .big-kanji{
+        font-size:68px;
+    }
+
+    .card-top{
+        flex-direction:column;
+    }
+
+}
+
+.intro-box{
+    background:white;
+    border-radius:24px;
+    padding:28px;
+    margin-bottom:28px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.06);
+    border:1px solid #e8e8e8;
+}
+
+.intro-box h2{
+    margin-top:0;
+    font-size:34px;
+    margin-bottom:14px;
+}
+
+.intro-box p{
+    line-height:1.9;
+    color:#555;
+    font-size:17px;
+}
+
+.card{
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.35s ease forwards;
+}
+
+@keyframes fadeUp{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+    <div id="loginOverlay" class="login-overlay">
+  <div class="login-box">
+
+    <div class="login-title">パスワード</div>
+
+    <input type="password" id="passwordInput" placeholder="入力してください">
+
+    <button onclick="checkPassword()">入る</button>
+
+  </div>
+</div>
+
+<header>
+    
+    <div class="oracle-bg">
+        <div class="oracle oracle1"></div>
+        <div class="oracle oracle2"></div>
+        <div class="oracle oracle3"></div>
+        <div class="oracle oracle4"></div>
+    </div>
+
+
+    <h1>漢字の森</h1>
+    <p>漢字・字源・古文字資料サイト</p>
+</header>
+
+<div class="container">
+
+<div class="intro-box">
+
+<h2>漢字の森とは？</h2>
+
+<p>
+漢字の森は、漢字の字源・古文字・上古音・中古音・異体字などを整理し、
+掲載するための漢字資料サイトです。現在の定説である字源説を掲載しております。
+</p>
+
+
+<h2>漢字の字源説について</h2>
+
+<p>
+現在、世間で宣われる字源説というのは謬説や民間俗説が大半を占めています。
+テレビ番組やネット記事(一部除く)だけではなく、漢字辞典・漢和辞典もあろうことにそのような謬説を掲載していることが多々あります。
+現在古文字学界での定説を掲載している漢字記事は、ネットや一部の古文字学研究をまとめたもののみに限ります。そのような現状を踏まえ、
+このサイトでは、主に
+・漢字のunicode/cjk
+・読み方
+・意味
+・異体字
+・字源
+・上古音・中古音・中国での発音
+・古文字
+を掲載しております。漢字を調べる際のツールとして使ってもらえれば結構です。
+このサイトはあくまで上古音や字源などを主軸としているので、意味は最低限ですし、異体字に関しては、unicodeで表記できないものは掲載していません。
+</p>
+
+
+<h2>参考資料</h2>
+<p>
+本サイトでは、主に以下の資料を参考にしております。(上古音・中古音)布之道　『廣韻形聲考』(読み方・意味)日本語版Wiktionary(異体字)台湾教育部『異體字辞典　第七版』(古文字)小學堂(その他)漢字多功能字庫など。
+</p>
+
+<h2>No.について</h2>
+<p>
+本サイトにおいて、漢字にNo.が振ってありますが、これは追加した順番についたもので、特に意味はありません。プログラム上で識別するためのものなので意味はありません。</p>
+
+
+</div>
+
+<div class="search-area">
+
+    <div class="mode-buttons">
+        <button id="kanjiMode" class="active"
+        onclick="setMode('kanji')">
+        漢字検索
+        </button>
+
+        <button id="readingMode"
+        onclick="setMode('reading')">
+        読み検索
+        </button>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="検索" oninput="searchKanji()">
+        <button onclick="searchKanji()">検索</button>
+    </div>
+
+</div>
+
+<div id="kanjiContainer"></div>
+
+</div>
+
+<footer>
+漢字の森 ver.Beta
+</footer>
+
+<!-- 編集画面 -->
+
+<div class="modal" id="editModal">
+
+<div class="modal-content">
+
+<div class="modal-title">編集</div>
+
+<div class="form-group">
+<label>No.</label>
+<input type="text" id="editNo">
+</div>
+
+<div class="form-group">
+<label>漢字</label>
+<input type="text" id="editKanji">
+</div>
+
+<div class="form-group">
+<label>Unicode</label>
+<input type="text" id="editUnicode">
+</div>
+
+<div class="form-group">
+<label>CJK統合漢字</label>
+<input type="text" id="editCJK">
+</div>
+
+<div class="form-group">
+<label>画数</label>
+<input type="text" id="editStrokes">
+</div>
+
+<div class="form-group">
+<label>音読み</label>
+<input type="text" id="editOnyomi">
+</div>
+
+<div class="form-group">
+<label>訓読み</label>
+<input type="text" id="editKunyomi">
+</div>
+
+<div class="form-group">
+<label>上古音</label>
+<input type="text" id="editOldChinese">
+</div>
+
+<div class="form-group">
+<label>中古音</label>
+<input type="text" id="editMiddleChinese">
+</div>
+
+<div class="form-group">
+<label>中国語</label>
+<input type="text" id="editChinese">
+</div>
+
+<div class="form-group">
+<label>意味</label>
+<textarea id="editMeaning"></textarea>
+</div>
+
+<div class="form-group">
+<label>字源</label>
+<textarea id="editEtymology"></textarea>
+</div>
+
+<div class="form-group">
+<label>異体字</label>
+<textarea id="editVariants"></textarea>
+</div>
+
+<div class="form-group">
+<label>引用元</label>
+<textarea id="editSource"></textarea>
+</div>
+
+<div class="form-group">
+<label>甲骨文字URL（複数は改行）</label>
+<textarea id="editOracle"></textarea>
+</div>
+
+<div class="form-group">
+<label>金文URL（複数は改行）</label>
+<textarea id="editBronze"></textarea>
+</div>
+
+<div class="form-group">
+<label>楚文字URL（複数は改行）</label>
+<textarea id="editChu"></textarea>
+</div>
+
+<div class="form-group">
+<label>秦文字URL（複数は改行）</label>
+<textarea id="editQin"></textarea>
+</div>
+
+<div class="form-group">
+<label>篆書URL（複数は改行）</label>
+<textarea id="editSeal"></textarea>
+</div>
+
+<div class="form-group">
+<label>隷書URL（複数は改行）</label>
+<textarea id="editClerical"></textarea>
+</div>
+
+<div class="modal-buttons">
+<button class="cancel-btn"
+onclick="closeModal()">
+キャンセル
+</button>
+
+<button class="save-btn"
+onclick="saveKanji()">
+保存
+</button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+let searchMode = "kanji";
+let currentIndex = null;
+
+const kanjiData = [
+    "書",
+    "明",
+    "水",
+    "火",
+    "木"
+]
+
+const kanjiDB = [
+
+{
+    no:"1",
+    kanji:"書",
+    unicode:"U+66F8",
+    cjk:"66F8",
+    strokes:"10",
+
+    onyomi:"ショ",
+    kunyomi:"か-く",
+
+    oldChinese:"*sta",
+    middleChinese:"*syo",
+    chinese:"shū",
+
+    meaning:"書くこと。文字を記録すること。",
+
+    etymology:"「聿」+「者*ta」の形声字。「かく」義の語の{書 /*sta/}を表す。",
+
+    variants:"书・𦘠",
+
+    source:"wiktionary・廣韻形聲考・小學堂・異體字字典",
+
+    oracle:[],
+    bronze:[
+        "https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ef%84%90&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e9%87%91%e6%96%87%e9%87%8d%e6%96%87%e4%b8%80&size=36&style=regular&color=%23000000"
+    ],
+    chu:[
+        "https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ef%85%8f&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e6%a5%9a%e7%b3%bb%e7%b0%a1%e5%b8%9b%e6%96%87%e5%ad%97%e9%87%8d%e6%96%87%e4%b8%80&size=36&style=regular&color=%23000000"
+    ],
+    qin:[
+        "https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%b8%ad&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e6%88%b0%e5%9c%8b%e6%96%87%e5%ad%97%e9%87%8d%e6%96%87%e4%b8%80&size=36&style=regular&color=%23000000"
+    ],
+    seal:[
+        "https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%e6%9b%b8&font=%e5%8c%97%e5%b8%ab%e5%a4%a7%e8%aa%aa%e6%96%87%e5%b0%8f%e7%af%86&size=36&style=regular&color=%23000000"
+    ],
+    clerical:[
+        "https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ef%85%aa&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e9%9a%b8%e6%9b%b8%e9%87%8d%e6%96%87%e4%b8%80&size=36&style=regular&color=%23000000"
+    ]
+},
+
+{
+    no:"2",
+    kanji:"明",
+    unicode:"U+660E",
+    cjk:"CJK Unified Ideographs",
+    strokes:"8",
+
+    onyomi:"メイ・ミョウ・ミン",
+    kunyomi:"あか-るい・あ-かす・あ-かり・あ-く・あ-くる・あ-ける・あか-らむ・あか-るい・あき-らか",
+
+    oldChinese:"*mraŋ",
+    middleChinese:"myaeng",
+    chinese:"Míng",
+
+    meaning:"明るい。はっきりしている。",
+
+    etymology:"「月」 + 「囧 /*MRAŊ/」の形声字。「あかるい」義の語{明/*mraŋ/}を表す。",
+
+    variants:"朙・𣇱・眀",
+
+    source:"Wiktionary・廣韻形聲考・小堂學・異體字字典",
+
+    oracle:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%bb%b8&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e7%94%b2%e9%aa%a8%e6%96%87%e9%87%8d%e6%96%87%e4%ba%8c&size=36&style=regular&color=%23000000"],
+
+    bronze:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ef%82%a9&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e9%87%91%e6%96%87%e9%87%8d%e6%96%87%e4%ba%8c&size=36&style=regular&color=%23000000"],
+    chu:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%b9%ba&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e6%a5%9a%e7%b3%bb%e7%b0%a1%e5%b8%9b%e6%96%87%e5%ad%97%e9%87%8d%e6%96%87%e4%ba%8c&size=36&style=regular&color=%23000000"],
+    qin:[],
+    seal:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ef%81%a2&font=%e5%8c%97%e5%b8%ab%e5%a4%a7%e8%aa%aa%e6%96%87%e5%b0%8f%e7%af%86&size=36&style=regular&color=%23000000"],
+    clerical:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%9c%b5&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e7%a7%a6%e7%b3%bb%e7%b0%a1%e7%89%98%e6%96%87%e5%ad%97%e9%87%8d%e6%96%87%e4%b8%80&size=36&style=regular&color=%23000000"]
+},
+
+{
+    no:"4",
+    kanji:"水",
+    unicode:"U+6C34",
+    cjk:"6C34",
+    strokes:"4",
+
+    onyomi:"スイ",
+    kunyomi:"みず・み",
+
+    oldChinese:"*stuiʔ",
+    middleChinese:"sjwiq",
+    chinese:"Shuǐ",
+
+    meaning:"みず。",
+
+    etymology:"水流を象る象形字。「みず」義の語の{水 /*stuiʔ/}を表す。",
+
+    variants:"氵・𡿭・𣸕",
+
+    source:"Wiktionary・廣韻形聲考・小學堂・異體字字典",
+
+    oracle:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%9e%be&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e7%94%b2%e9%aa%a8%e6%96%87%e9%87%8d%e6%96%87%e4%b8%89&size=36&style=regular&color=%23000000"],
+
+    bronze:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%af%a9&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e9%87%91%e6%96%87%e9%87%8d%e6%96%87%e4%b8%89&size=36&style=regular&color=%23000000"],
+    chu:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%94%96&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e6%a5%9a%e7%b3%bb%e7%b0%a1%e5%b8%9b%e6%96%87%e5%ad%97%e9%87%8d%e6%96%87%e4%b8%89&size=36&style=regular&color=%23000000"],
+    seal:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%e6%b0%b4&font=%e5%8c%97%e5%b8%ab%e5%a4%a7%e8%aa%aa%e6%96%87%e5%b0%8f%e7%af%86&size=36&style=regular&color=%23000000"],
+    clerical:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%b9%bc&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e9%9a%b8%e6%9b%b8%e9%87%8d%e6%96%87%e4%b8%89&size=36&style=regular&color=%23000000"]
+},
+
+{
+    no:"5",
+    kanji:"火",
+    unicode:"U+706B",
+    cjk:"7068",
+    strokes:"4",
+
+    onyomi:"カ・コ",
+    kunyomi:"ひ・ほ",
+
+    oldChinese:"*m̥ˤəiʔ",
+    middleChinese:"hwaq",
+    chinese:"Huǒ",
+
+    meaning:"1.ひ。空気中において、連続的な酸化現象で発熱や発光を伴う物。",
+
+    etymology:"火を象る象形字。「ひ」義の語の{火 /*m̥ˤəiʔ/}を表す。",
+
+    variants:"灬・𤆄・㶡",
+
+    source:"Wiktionary・廣韻形聲考・小學堂・異體字字典(金文はWikimedia Commonsより)",
+
+    oracle:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%94%a1&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e7%94%b2%e9%aa%a8%e6%96%87%e9%87%8d%e6%96%87%e4%b8%89&size=36&style=regular&color=%23000000"],
+
+    bronze:["https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/%E7%81%AB-bronze.svg/120px-%E7%81%AB-bronze.svg.png?utm_source=ja.wiktionary.org&utm_campaign=parser&utm_content=thumbnail"],
+    chu:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%8b%89&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e6%a5%9a%e7%b3%bb%e7%b0%a1%e5%b8%9b%e6%96%87%e5%ad%97%e9%87%8d%e6%96%87%e4%b8%89&size=36&style=regular&color=%23000000"],
+    seal:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%e7%81%ab&font=%e5%8c%97%e5%b8%ab%e5%a4%a7%e8%aa%aa%e6%96%87%e5%b0%8f%e7%af%86&size=36&style=regular&color=%23000000"],
+    clerical:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%ab%a5&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e7%a7%a6%e7%b3%bb%e7%b0%a1%e7%89%98%e6%96%87%e5%ad%97%e9%87%8d%e6%96%87%e4%b8%80&size=36&style=regular&color=%23000000"]
+},
+
+{
+    no:"6",
+    kanji:"木",
+    unicode:"U+6728",
+    cjk:"CJK Unified Ideographs",
+    strokes:"4",
+
+    onyomi:"モク・ボク",
+    kunyomi:"き・こ",
+
+    oldChinese:"*mˤok",
+    middleChinese:"mouk",
+    chinese:"mù",
+
+    meaning:"1.多年生植物の一つ(一種)。樹。",
+
+    etymology:" 一本の樹を象る象形字。「き」義の語の{木 /*mˤok/}を表す。",
+
+    variants:"",
+
+    source:"Wiktionary・廣韻形聲考・小學堂",
+
+    oracle:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%a9%a6&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e7%94%b2%e9%aa%a8%e6%96%87%e9%87%8d%e6%96%87%e4%ba%8c&size=36&style=regular&color=%23000000"],
+
+    bronze:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%a4%aa&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e9%87%91%e6%96%87%e9%87%8d%e6%96%87%e4%ba%8c&size=36&style=regular&color=%23000000"],
+    chu:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%93%a3&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e6%a5%9a%e7%b3%bb%e7%b0%a1%e5%b8%9b%e6%96%87%e5%ad%97%e9%87%8d%e6%96%87%e4%ba%8c&size=36&style=regular&color=%23000000"],
+    seal:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%e6%9c%a8&font=%e5%8c%97%e5%b8%ab%e5%a4%a7%e8%aa%aa%e6%96%87%e5%b0%8f%e7%af%86&size=36&style=regular&color=%23000000"],
+    clerical:["https://xiaoxue.iis.sinica.edu.tw/ImageText2/ShowImage.ashx?text=%ee%99%ae&font=%e4%b8%ad%e7%a0%94%e9%99%a2%e9%9a%b8%e6%9b%b8%e9%87%8d%e6%96%87%e4%ba%8c&size=36&style=regular&color=%23000000"]
+}
+
+];
+
+function setMode(mode){
+
+    searchMode = mode;
+
+    document.getElementById("kanjiMode")
+    .classList.remove("active");
+
+    document.getElementById("readingMode")
+    .classList.remove("active");
+
+    if(mode === "kanji"){
+        document.getElementById("kanjiMode")
+        .classList.add("active");
+    }else{
+        document.getElementById("readingMode")
+        .classList.add("active");
+    }
+
+}
+
+function createImages(images){
+
+    if(!images || images.length === 0){
+        return "なし";
+    }
+
+    return `
+        <div class="image-gallery">
+            ${images.map(img =>
+                `<img src="${img}">`
+            ).join("")}
+        </div>
+    `;
+
+}
+
+function displayKanji(data){
+
+const container =
+document.getElementById("kanjiContainer");
+
+container.innerHTML = "";
+
+data.forEach((item,index)=>{
+
+container.innerHTML += `
+
+<div class="card" style="animation-delay:${index * 60}ms">
+
+<div class="card-top">
+
+<div class="no-decoration">
+No.${item.no}
+</div>
+
+<div class="kanji-area">
+
+<div class="big-kanji">
+${item.kanji}
+</div>
+
+<div class="info-row">
+
+<div class="info-item">
+<div class="code-label">Unicode</div>
+<div class="code-value">${item.unicode}</div>
+</div>
+
+<div class="info-item">
+<div class="code-label">CJK統合漢字</div>
+<div class="code-value">${item.cjk}</div>
+</div>
+
+<div class="info-item">
+<div class="code-label">画数</div>
+<div class="code-value">${item.strokes}</div>
+</div>
+
+</div>
+</div>
+
+<button class="edit-btn"
+onclick="openEditModal(${index})">
++
+</button>
+
+</div>
+
+<div class="card-body">
+
+<div class="main-grid">
+
+<div>
+
+<div class="label">音読み</div>
+<div class="value">${item.onyomi}</div>
+
+<div class="label">訓読み</div>
+<div class="value">${item.kunyomi}</div>
+
+<div class="sound-divider"></div>
+
+<div class="sound-row">
+
+<div>
+<div class="label">上古音</div>
+<div class="value">${item.oldChinese}</div>
+</div>
+
+<div>
+<div class="label">中古音</div>
+<div class="value">${item.middleChinese}</div>
+</div>
+
+<div>
+<div class="label">中国語</div>
+<div class="value">${item.chinese}</div>
+</div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="section-title">
+意味
+</div>
+
+<div class="text-block">
+${item.meaning}
+</div>
+
+<div class="section-title">
+字源
+</div>
+
+<div class="text-block">
+${item.etymology}
+</div>
+
+</div>
+
+<div>
+
+<div class="section-title">
+異体字
+</div>
+
+<div class="variant-text">
+${item.variants}
+</div>
+
+</div>
+
+</div>
+
+<div class="image-grid">
+
+<div class="image-box">
+<div class="label">甲骨文字</div>
+${createImages(item.oracle)}
+</div>
+
+<div class="image-box">
+<div class="label">金文</div>
+${createImages(item.bronze)}
+</div>
+
+<div class="image-box">
+<div class="label">楚文字</div>
+${createImages(item.chu)}
+</div>
+
+<div class="image-box">
+<div class="label">秦文字</div>
+${createImages(item.qin)}
+</div>
+
+<div class="image-box">
+<div class="label">篆書</div>
+${createImages(item.seal)}
+</div>
+
+<div class="image-box">
+<div class="label">隷書</div>
+${createImages(item.clerical)}
+</div>
+
+</div>
+
+<div class="source-box">
+
+<div class="label">
+引用元
+</div>
+
+<div class="source-text">
+${item.source}
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+    closeModal();
+
+    saveData();
+
+});
+
+}
+
+function searchKanji(){
+
+    const text =
+        document.getElementById("searchInput").value.trim();
+
+    if(text === ""){
+        document.getElementById("kanjiContainer").innerHTML = "";
+        return;
+    }
+
+    let filtered = [];
+
+    if(searchMode === "kanji"){
+        filtered = kanjiDB.filter(item =>
+            item.kanji.includes(text)
+        );
+    }else{
+        filtered = kanjiDB.filter(item =>
+            item.onyomi.includes(text) ||
+            item.kunyomi.includes(text)
+        );
+    }
+
+let currentView = kanjiDB;
+
+    displayKanji(filtered);
+
+document.getElementById("searchInput").addEventListener("input", searchKanji);
+
+}
+
+
+
+function openEditModal(index){
+    currentIndex = index;
+
+    const item = currentView[index]; // ←ここが重要
+    currentIndex = index;
+
+document.getElementById("editNo").value = item.no;
+document.getElementById("editKanji").value = item.kanji;
+
+document.getElementById("editUnicode").value = item.unicode;
+document.getElementById("editCJK").value = item.cjk;
+document.getElementById("editStrokes").value = item.strokes;
+
+document.getElementById("editOnyomi").value = item.onyomi;
+document.getElementById("editKunyomi").value = item.kunyomi;
+
+document.getElementById("editOldChinese").value =
+item.oldChinese;
+
+document.getElementById("editMiddleChinese").value =
+item.middleChinese;
+
+document.getElementById("editChinese").value =
+item.chinese;
+
+document.getElementById("editMeaning").value =
+item.meaning;
+
+document.getElementById("editEtymology").value =
+item.etymology;
+
+document.getElementById("editVariants").value =
+item.variants;
+
+document.getElementById("editSource").value =
+item.source;
+
+document.getElementById("editOracle").value =
+item.oracle.join("\n");
+
+document.getElementById("editBronze").value =
+item.bronze.join("\n");
+
+document.getElementById("editChu").value =
+item.chu.join("\n");
+
+document.getElementById("editQin").value =
+item.qin.join("\n");
+
+document.getElementById("editSeal").value =
+item.seal.join("\n");
+
+document.getElementById("editClerical").value =
+item.clerical.join("\n");
+
+document.getElementById("editModal").style.display =
+"flex";
+
+}
+
+function closeModal(){
+
+document.getElementById("editModal").style.display =
+"none";
+
+}
+
+function saveKanji(){
+
+
+    const target = kanjiDB.find(
+        item => item.no === document.getElementById("editNo").value
+    );
+
+    if(!target) return;
+
+    target.kanji =
+        document.getElementById("editKanji").value;
+
+    target.unicode =
+        document.getElementById("editUnicode").value;
+
+    target.cjk =
+        document.getElementById("editCJK").value;
+
+    target.strokes =
+        document.getElementById("editStrokes").value;
+
+    target.onyomi =
+        document.getElementById("editOnyomi").value;
+
+    target.kunyomi =
+        document.getElementById("editKunyomi").value;
+
+    target.oldChinese =
+        document.getElementById("editOldChinese").value;
+
+    target.middleChinese =
+        document.getElementById("editMiddleChinese").value;
+
+    target.chinese =
+        document.getElementById("editChinese").value;
+
+    target.meaning =
+        document.getElementById("editMeaning").value;
+
+    target.etymology =
+        document.getElementById("editEtymology").value;
+
+    target.variants =
+        document.getElementById("editVariants").value;
+
+    target.source =
+        document.getElementById("editSource").value;
+
+    target.oracle =
+        document.getElementById("editOracle").value.split("\n").filter(v=>v);
+
+    target.bronze =
+        document.getElementById("editBronze").value.split("\n").filter(v=>v);
+
+    target.chu =
+        document.getElementById("editChu").value.split("\n").filter(v=>v);
+
+    target.qin =
+        document.getElementById("editQin").value.split("\n").filter(v=>v);
+
+    target.seal =
+        document.getElementById("editSeal").value.split("\n").filter(v=>v);
+
+    target.clerical =
+        document.getElementById("editClerical").value.split("\n").filter(v=>v);
+
+closeModal();
+
+displayKanji(currentView);
+
+displayKanji(currentView.length ? currentView : kanjiDB);
+
+}
+
+function loadData(){
+    const saved = localStorage.getItem("kanjiDB");
+    if(saved){
+        return JSON.parse(saved);
+    }
+    return kanjiDB;
+}
+
+function saveData(){
+    localStorage.setItem("kanjiDB", JSON.stringify(kanjiDB));
+
+    let kanjiDB = loadData();
+}
+
+function addKanji(){
+saveData();
+
+kanjiDB.push({
+
+no:"",
+kanji:"新",
+
+unicode:"",
+cjk:"CJK Unified Ideographs",
+strokes:"",
+
+onyomi:"",
+kunyomi:"",
+
+oldChinese:"",
+middleChinese:"",
+chinese:"",
+
+meaning:"",
+etymology:"",
+variants:"",
+source:"",
+
+oracle:[],
+bronze:[],
+chu:[],
+qin:[],
+seal:[],
+clerical:[]
+
+});
+
+}
+
+let userRole = null;
+
+const VIEWER_PASS = "1234";
+const ADMIN_PASS  = "9999";
+
+function checkPassword(){
+    const pass = document.getElementById("passwordInput").value;
+
+    if(pass === ADMIN_PASS){
+        userRole = "admin";
+        document.getElementById("loginOverlay").style.display = "none";
+        return;
+    }
+
+    if(pass === VIEWER_PASS){
+        userRole = "viewer";
+        document.getElementById("loginOverlay").style.display = "none";
+        return;
+    }
+
+    alert("パスワードが違います");
+}
+
+function requestEdit(index){
+    console.log("role:", userRole); // デバッグ用
+
+    if(userRole !== "admin"){
+        alert("編集権限なし");
+        return;
+    }
+
+    openEditModal(index);
+}
+
+function openEditModal(index){
+    currentIndex = index;
+    const item = currentView[index];
+
+    // ここはそのまま
+}
+
+onclick="requestEdit(${index})"
+
+console.log(userRole);
+
+</script>
+
+</body>
+</html>
